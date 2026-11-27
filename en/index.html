@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClikAi — Executive Pitch, Unit Economics &amp; System Architecture</title>
+<meta name="description" content="AI-powered event photography marketplace featuring sub-1.5s facial search, zero-drift D+0 PIX split payments and a cloud-native architecture in Java 25, Spring Boot 4, ONNX/pgvector and Next.js 15.">
+<meta name="theme-color" content="#10100E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClikAi — Executive Pitch &amp; Cloud-Native Architecture">
+<meta property="og:description" content="How lean engineering (ONNX 512-d + pgvector + Spring Modulith) disrupts abusive marketplace fees in event photography.">
+<meta property="og:url" content="https://joaorobertopereira.github.io/clikai-architecture/en/">
+<link rel="canonical" href="https://joaorobertopereira.github.io/clikai-architecture/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://joaorobertopereira.github.io/clikai-architecture/">
+<link rel="alternate" hreflang="en" href="https://joaorobertopereira.github.io/clikai-architecture/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <a class="brand-logo" href="#top">Clik<span>Ai</span></a>
+      <span class="brand-sub">Executive Pitch &amp; System Architecture</span>
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#thesis">Market &amp; Thesis</a>
+      <a href="#ecosystem">Microservices</a>
+      <a href="#diagrams">C4 Diagrams</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="Language">
+        <a href="../" lang="pt-BR">PT</a>
+        <span aria-current="true">EN</span>
+      </div>
+      <a class="btn btn-sm" href="https://joaorobertopereira.github.io/en/">← Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>SaaS &amp; Marketplace · Computer Vision &amp; Fintech Split</span>
+      <h1>Event photos found in <em>1.5 seconds</em>. Fair margins returned to photographers.</h1>
+      <p class="hero-lead">Legacy event platforms take 20% to 35% of photographers' revenue while forcing attendees to scroll manually through thousands of images. <strong>ClikAi</strong> combines in-memory facial recognition, dual-resolution asset protection and automated D+0 PIX split settlements to operate profitably at an 8%–12% take rate.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#diagrams">Explore Architecture Diagrams</a>
+        <a class="btn" href="https://github.com/joaorobertopereira/clikai-architecture">GitHub Repository ↗</a>
+        <a class="btn" href="mailto:joaorobertof@gmail.com">Investor &amp; Partnership Inquiries</a>
+      </div>
+      <div class="hero-kpis">
+        <div class="kpi"><b>&lt; 1.5 s</b><span>p95 selfie search latency with zero biometric retention (LGPD)</span></div>
+        <div class="kpi"><b>8–12%</b><span>Target take rate vs. 20–35% charged by incumbents</span></div>
+        <div class="kpi"><b>0.00</b><span>Cent-level drift across 4-way split settlements (D+0 PIX)</span></div>
+      </div>
+    </div>
+
+    <aside class="economics-card" aria-label="Unit Economics Comparison">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <span class="eyebrow">Unit Economics · Take Rate</span>
+        <span class="pill pill-emerald">D+0 PIX · 4-Way Split</span>
+      </div>
+      <h2>Marketplace fee deducted from photographers</h2>
+      <div class="bar-group">
+        <div>
+          <div class="bar-meta"><span style="color:var(--muted)">Legacy platforms</span><span>20% to 35%</span></div>
+          <div class="bar-track"><div class="bar-fill-bad"></div></div>
+        </div>
+        <div>
+          <div class="bar-meta"><span><strong>ClikAi</strong> (In-house ONNX + pgvector)</span><span style="color:#A7F3D0">8% to 12%</span></div>
+          <div class="bar-track"><div class="bar-fill-good"></div></div>
+        </div>
+      </div>
+      <div class="split-mini">
+        <div style="color:var(--faint);text-transform:uppercase;letter-spacing:.08em;font-size:11px">Live simulation · BRL 89.00 Bundle (Zero Drift)</div>
+        <div class="split-row"><span>Leg 01 · Author Photographer (65%)</span><strong>R$ 56.63</strong></div>
+        <div class="split-row"><span>Leg 02 · Affiliate / Creator UTM (15%)</span><strong>R$ 13.07</strong></div>
+        <div class="split-row"><span>Leg 03 · Lead Event Producer (10%)</span><strong>R$ 8.71</strong></div>
+        <div class="split-row"><span>Leg 04 · ClikAi Cloud/AI + Acquirer Fee</span><strong>R$ 10.59</strong></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="thesis" class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">01 — Commercial Thesis &amp; Tech Moat</span>
+        <h2>Why unit economics thrive at lower fees</h2>
+      </div>
+      <p class="section-aside">ClikAi's pricing power isn't built on subsidies—it comes from an architecture engineered to drive marginal processing cost per photo down to fractions of a cent.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="panel">
+        <span class="pill pill-violet">Moat 01 · Computer Vision</span>
+        <h3>In-house ONNX + pgvector HNSW</h3>
+        <p>Instead of paying per-face cloud API fees, our dedicated vision service extracts 512-d embeddings (SCRFD + ArcFace) inside autoscaling containers and queries HNSW indexes directly on PostgreSQL 17.</p>
+        <ul class="list-check">
+          <li><span class="dot"></span><span>Pennies per 10,000 marathon, graduation or festival photos</span></li>
+          <li><span class="dot"></span><span>Buyer selfies processed strictly in volatile RAM and discarded</span></li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <span class="pill pill-emerald">Moat 02 · Fintech &amp; Teams</span>
+        <h3>Native 4-way split &amp; Affiliates</h3>
+        <p>Major events run with teams of 5 to 40 photographers. Every upload binds immutable authorship at presign time and splits checkout proceeds automatically across Author, Affiliate, Producer and Platform.</p>
+        <ul class="list-check">
+          <li><span class="dot emerald"></span><span>Strict BIGINT cent arithmetic guaranteeing Zero Drift</span></li>
+          <li><span class="dot emerald"></span><span>Append-only financial ledger chained via SHA-256 hashes</span></li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <span class="pill">Moat 03 · Mobile Conversion</span>
+        <h3>Dual-resolution asset pipeline</h3>
+        <p>4K/RAW files up to 50 MB upload directly to a private bucket via Signed URLs. The public gallery serves lightweight (~180 KB) watermarked derivatives rendered inside protected <code>&lt;canvas&gt;</code> elements.</p>
+        <ul class="list-check">
+          <li><span class="dot"></span><span>Instant browsing over congested 4G stadium and concert networks</span></li>
+          <li><span class="dot"></span><span>High-res unwatermarked originals unlocked only after PAID settlement</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="ecosystem" class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 — Multi-Repo Engineering</span>
+        <h2>5 independent repositories by responsibility</h2>
+      </div>
+      <p class="section-aside">Each service scales and deploys independently—eliminating bloated monolithic pipelines while isolating heavy media and ML workloads from the transactional ledger.</p>
+    </div>
+
+    <table class="repo-table">
+      <thead>
+        <tr>
+          <th>Service / Repository</th>
+          <th>Core Stack</th>
+          <th>Single Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>clikai-core-api</code></td>
+          <td>Java 25 · Spring Boot 4.0 · Spring Modulith · Hexagonal</td>
+          <td>Transactional domains (<code>identity</code>, <code>catalog</code>, <code>pricing</code>, <code>orders</code>, <code>payments</code>, <code>governance</code>), JWKS, Affiliates, Gateway Strategy Pattern (Pagar.me v5) and SHA-256 Ledger.</td>
+        </tr>
+        <tr>
+          <td><code>clikai-media-service</code></td>
+          <td>Java 25 · Spring Boot 4.0 · Hexagonal · Object Storage</td>
+          <td>Batch Presigned PUT URLs with immutable authorship (private <code>clikai-originals-hq</code>), low-res watermarked gallery derivatives (<code>clikai-gallery-lq</code>) and streaming <code>.zip</code> delivery.</td>
+        </tr>
+        <tr>
+          <td><code>clikai-vision-service</code></td>
+          <td>Java 25 · Spring Boot 4.0 · ONNX Runtime · pgvector</td>
+          <td>Async multi-face detection, 512-d HNSW vector indexing, sub-1.5s in-memory RAM selfie search and automated biometric data purge.</td>
+        </tr>
+        <tr>
+          <td><code>clikai-web</code></td>
+          <td>Next.js 15.5 · React 19 · MUI v7 · React Bits · NextAuth v5</td>
+          <td>SSR storefront with dynamic OpenGraph, protected <code>&lt;canvas&gt;</code> gallery, client-side selfie compression, real-time SSE PIX checkout and RBAC backoffice.</td>
+        </tr>
+        <tr>
+          <td><code>clikai-infra</code></td>
+          <td>Docker Compose Local-First · Terraform GCP</td>
+          <td>Zero-touch local Docker environment (PostgreSQL 17 + pgvector, HQ/LQ buckets, Pub/Sub Emulator, Mailpit) and Google Cloud IaC (<code>southamerica-east1</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="diagrams" class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">03 — System Architecture</span>
+        <h2>Interactive architecture diagrams</h2>
+      </div>
+      <p class="section-aside">Switch across views to inspect the microservice topology, Spring Modulith hexagonal boundaries, dual-resolution pipeline, zero-storage facial search and GCP cloud scale.</p>
+    </div>
+
+    <div class="diagram-tabs" role="tablist" aria-label="Architecture Diagrams">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="d1">1. Multi-Repo Topology (C4-L2)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="d2">2. Spring Modulith + Hexagonal (C4-L3)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="d3">3. High-Res vs. Low-Res Pipeline</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="d4">4. Zero-Storage Selfie Search</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="d5">5. 4-Way Split &amp; SHA-256 Ledger</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="d6">6. Google Cloud Topology (GCP)</button>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-pane" id="d1">
+        <div class="diagram-header">
+          <div>
+            <h3>C4 Level 2 — Microservices, Segregated Storage &amp; Event Bus</h3>
+            <p>Symmetric REST envelopes (<code>ApiResponse&lt;T&gt;</code>), stateless JWKS token verification and asynchronous Pub/Sub event choreography.</p>
+          </div>
+          <span class="pill pill-violet">Multi-Repo</span>
+        </div>
+        <div class="mermaid-wrap">
+<pre class="mermaid">
+flowchart LR
+    Web["clikai-web (Next.js 15.5 + MUI v7 + React Bits)"]
+    Core["clikai-core-api (Spring Modulith + Hexagonal)"]
+    Media["clikai-media-service (HQ/LQ + Watermark + ZIP)"]
+    Vision["clikai-vision-service (ONNX 512-d + RAM Search)"]
+    PG[("PostgreSQL 17 + pgvector (HNSW)")]
+    HQ[("Private Bucket: clikai-originals-hq")]
+    LQ[("Public Bucket + CDN: clikai-gallery-lq")]
+    PubSub[["Pub/Sub Event Bus"]]
+
+    Web -- "REST /api/v1/*" --> Core
+    Web -- "Presign Upload & 4K Download" --> Media
+    Web -- "POST /facial-search" --> Vision
+    Web -- "Direct 4K PUT" --> HQ
+    Web -- "Gallery (Protected Canvas)" --> LQ
+
+    Media -. "JWKS" .-> Core
+    Vision -. "JWKS" .-> Core
+    Media --> HQ
+    Media --> LQ
+    Media -- "media.processed" --> PubSub
+    PubSub --> Vision
+    PubSub --> Core
+    Vision --> PG
+    Core --> PG
+</pre>
+        </div>
+      </div>
+
+      <div class="diagram-pane" id="d2" hidden>
+        <div class="diagram-header">
+          <div>
+            <h3>C4 Level 3 — Transactional Core in Spring Modulith + Hexagonal Architecture</h3>
+            <p>Domain boundaries enforced at test time via <code>ApplicationModules.verify()</code> + ArchUnit, keeping <code>domain/</code> pure Java 25.</p>
+          </div>
+          <span class="pill">Java 25 · Spring Boot 4</span>
+        </div>
+        <div class="mermaid-wrap">
+<pre class="mermaid">
+flowchart TB
+    subgraph Modulith["clikai-core-api (@ApplicationModule)"]
+        Identity["identity (OTP, OAuth2, 2FA, JWKS, LGPD)"]
+        Catalog["catalog (Events, PIN, UTM QR Code)"]
+        Pricing["pricing (Auto-Bundles & 48h Affiliates)"]
+        Orders["orders (30m Cart & Download Tokens)"]
+        Payments["payments (Gateway Strategy, Zero Drift Split, Ledger)"]
+        Gov["governance (Super Admin & Biometric Purge)"]
+    end
+    subgraph Hex["Internal Hexagonal Ring per Module"]
+        Api["api/ (Public Facades, Records & Domain Events)"]
+        Dom["domain/ (Entities, MoneyCents, In/Out Ports - Pure Java)"]
+        Inf["infrastructure/ (REST Controllers, Outbox, JPA, Adapters)"]
+        Api --> Dom
+        Inf --> Dom
+    end
+    Orders --> Pricing
+    Orders --> Payments
+    Payments --> Orders
+    Gov --> Catalog
+</pre>
+        </div>
+      </div>
+
+      <div class="diagram-pane" id="d3" hidden>
+        <div class="diagram-header">
+          <div>
+            <h3>Dual-Resolution Media Pipeline: Private Originals vs. Public Gallery</h3>
+            <p>Native anti-piracy protection: 4K originals never touch public routes; client galleries render lightweight watermarked WebP previews.</p>
+          </div>
+          <span class="pill pill-emerald">Asset Protection</span>
+        </div>
+        <div class="mermaid-wrap">
+<pre class="mermaid">
+sequenceDiagram
+    actor F as Photographer / Affiliate
+    participant W as clikai-web
+    participant M as clikai-media-service
+    participant HQ as Private Bucket (HQ)
+    participant Q as Pub/Sub
+    participant LQ as Public Bucket (LQ)
+    participant V as clikai-vision-service
+
+    F->>W: Drops batch of 4K/RAW photos
+    W->>M: POST /uploads/presign (JWT)
+    M-->>W: Signed PUT URLs + Immutable Authorship
+    W->>HQ: Direct binary upload
+    W->>M: POST /uploads/complete
+    M->>Q: photo.uploaded
+    Q->>M: Generates Low-Res (~1280px WebP + Watermark)
+    M->>LQ: Publishes lightweight preview
+    M->>Q: media.processed
+    Q->>V: Extracts 512-d ONNX vectors -> pgvector
+</pre>
+        </div>
+      </div>
+
+      <div class="diagram-pane" id="d4" hidden>
+        <div class="diagram-header">
+          <div>
+            <h3>Zero-Storage In-Memory Selfie Search (LGPD Biometric Privacy)</h3>
+            <p>Attendee selfies are compressed client-side, embedded strictly in volatile RAM and discarded immediately after the HNSW similarity query.</p>
+          </div>
+          <span class="pill pill-violet">&lt; 1.5s · Zero Retention</span>
+        </div>
+        <div class="mermaid-wrap">
+<pre class="mermaid">
+sequenceDiagram
+    actor U as Attendee
+    participant W as clikai-web
+    participant C as clikai-core-api
+    participant V as clikai-vision-service (RAM)
+    participant DB as PostgreSQL (pgvector HNSW)
+
+    U->>W: Accepts Biometric Consent & snaps Selfie
+    W->>C: POST /api/v1/consents (SHA-256 Hash)
+    C-->>W: Signed ConsentToken
+    W->>V: POST /facial-search (Selfie ~300KB + ConsentToken)
+    V->>V: Extracts 512-d vector in RAM & wipes bytes
+    V->>DB: Cosine distance query scoped by event_id
+    DB-->>V: Matching photo IDs (~25ms)
+    V-->>W: Pre-selected photos ready for checkout
+</pre>
+        </div>
+      </div>
+
+      <div class="diagram-pane" id="d5" hidden>
+        <div class="diagram-header">
+          <div>
+            <h3>Gateway Strategy Pattern, 4-Way Split &amp; Immutable SHA-256 Ledger</h3>
+            <p>Acquirer-agnostic port (starting with Pagar.me v5), deterministic cent allocation and automated quarantine on PIX tax-ID mismatches.</p>
+          </div>
+          <span class="pill pill-emerald">Fintech Core</span>
+        </div>
+        <div class="mermaid-wrap">
+<pre class="mermaid">
+flowchart LR
+    Cart["Cart + Best Auto-Bundle"] --> Split["SplitCalculator (BIGINT Cents: Drift = 0)"]
+    Split --> Port[["PaymentGatewayPort (Strategy)"]]
+    Port --> Pagarme["PagarmeV5Adapter (D+0 PIX / Card)"]
+    Pagarme --> WH["Idempotent Webhook (HMAC-SHA256)"]
+    WH --> Check{"PIX == Tax ID?"}
+    Check -- "Verified" --> D0["Instant 4-Way Settlement"]
+    Check -- "Mismatch" --> Quar["Auditable Quarantine"]
+    D0 --> Ledger[("Append-Only SHA-256 Ledger")]
+    Quar --> Ledger
+    WH --> DL["Unlocks 4K / ZIP Download"]
+</pre>
+        </div>
+      </div>
+
+      <div class="diagram-pane" id="d6" hidden>
+        <div class="diagram-header">
+          <div>
+            <h3>Elastic Serverless Topology on Google Cloud (southamerica-east1)</h3>
+            <p>100% Local-First Docker development promoted at release time to Cloud Run, Cloud SQL (pgvector), Cloud Storage + CDN and Cloud Pub/Sub.</p>
+          </div>
+          <span class="pill">GCP São Paulo</span>
+        </div>
+        <div class="mermaid-wrap">
+<pre class="mermaid">
+flowchart TB
+    Edge["Cloud Load Balancing + Cloud Armor + Cloud CDN"]
+    RunWeb["Cloud Run: clikai-web"]
+    RunCore["Cloud Run: clikai-core-api (Java 25 Virtual Threads)"]
+    RunMedia["Cloud Run: clikai-media-service"]
+    RunVision["Cloud Run: clikai-vision-service (ONNX)"]
+    SQL[("Cloud SQL PostgreSQL 17 + pgvector")]
+    GCS_HQ[("Private GCS (4K Originals)")]
+    GCS_LQ[("Public GCS (Low-Res Gallery)")]
+    PS[["Cloud Pub/Sub"]]
+
+    Edge --> RunWeb & RunCore & RunMedia & RunVision
+    Edge --> GCS_LQ
+    RunCore & RunVision --> SQL
+    RunMedia --> GCS_HQ & GCS_LQ
+    RunCore & RunMedia & RunVision <--> PS
+</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="section wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">04 — Product Roadmap</span>
+        <h2>Delivery waves &amp; revenue expansion</h2>
+      </div>
+      <p class="section-aside">Structured via Spec-Driven Development (OpenSpec) across two focused value-capture waves.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill pill-violet">Wave 1 · Commercial MVP</span>
+          <span class="eyebrow">Core Marketplace</span>
+        </div>
+        <h3>End-to-end event &amp; affiliate operation</h3>
+        <ul class="list-check">
+          <li><span class="dot"></span><span>SSR storefront, printable UTM QR Codes and protected <code>&lt;canvas&gt;</code> gallery</span></li>
+          <li><span class="dot"></span><span>Batch 4K uploads with immutable authorship + automated low-res derivatives</span></li>
+          <li><span class="dot"></span><span>Sub-1.5s in-memory selfie search with signed LGPD consent governance</span></li>
+          <li><span class="dot"></span><span>Affiliate Photographer portal, D+0 PIX/Card checkout, 4-way Split and SHA-256 Ledger</span></li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill pill-emerald">Wave 2 · Average Order Value Expansion</span>
+          <span class="eyebrow">Growth Levers</span>
+        </div>
+        <h3>Dynamic batch pricing, Multi-Selfie &amp; Sports OCR</h3>
+        <ul class="list-check">
+          <li><span class="dot emerald"></span><span><strong>Automated Dynamic Batches:</strong> price tiers triggered by time or sold photo volume</span></li>
+          <li><span class="dot emerald"></span><span><strong>Multi-Selfie Family Bundles:</strong> 2–4 faces matched together (+34% projected AOV)</span></li>
+          <li><span class="dot emerald"></span><span><strong>Creator &amp; Influencer Coupons:</strong> UTM tracking with instant PIX commissions</span></li>
+          <li><span class="dot emerald"></span><span><strong>Sports Bib OCR + Tax Split:</strong> race number detection and automated split invoicing</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>© 2026 ClikAi · Architecture &amp; Engineering by <a href="https://joaorobertopereira.github.io/en/">João Roberto Pereira</a></span>
+  <span><a href="mailto:joaorobertof@gmail.com">joaorobertof@gmail.com</a> · <a href="https://www.linkedin.com/in/joao-roberto-pereira/">LinkedIn</a> · <a href="https://github.com/joaorobertopereira/clikai-architecture">GitHub</a></span>
+</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      darkMode: true,
+      background: '#171714',
+      primaryColor: '#251E38',
+      primaryTextColor: '#EFECE4',
+      primaryBorderColor: '#8B5CF6',
+      lineColor: '#A6A298',
+      secondaryColor: '#1E1D1A',
+      tertiaryColor: '#171714',
+      fontFamily: 'IBM Plex Sans, sans-serif'
+    }
+  });
+
+  async function renderVisibleMermaid() {
+    const visible = document.querySelectorAll('.diagram-pane:not([hidden]) pre.mermaid:not([data-processed])');
+    if (visible.length > 0) {
+      await mermaid.run({ nodes: visible });
+    }
+  }
+
+  renderVisibleMermaid();
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      document.querySelectorAll('.diagram-pane').forEach((pane) => {
+        pane.hidden = pane.id !== target;
+      });
+      await renderVisibleMermaid();
+    });
+  });
+</script>
+</body>
+</html>
